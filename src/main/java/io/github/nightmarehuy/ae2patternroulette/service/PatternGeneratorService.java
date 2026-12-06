@@ -508,7 +508,11 @@ public final class PatternGeneratorService {
                         pools.get(Category.BLASTING).add(holder);
                     }
                 } else if (type == RecipeType.SMOKING) {
-                    if (isUsableProcessingRecipe(recipe, level, true)) {
+                    // Smoking is 100% food by definition, so the "no food"
+                    // rule must not be applied here or the category would be
+                    // permanently empty (and the universal pack would then
+                    // silently lose one of its seven categories).
+                    if (isUsableProcessingRecipe(recipe, level, false)) {
                         pools.get(Category.SMOKING).add(holder);
                     }
                 } else if (type == RecipeType.STONECUTTING) {
@@ -624,6 +628,13 @@ public final class PatternGeneratorService {
         return anyFilledSlot;
     }
 
+    /**
+     * @param applyFurnaceFilter {@code true} for furnace/blasting style pools
+     *                           (useful-tag and food/equipment filtering),
+     *                           {@code false} for pools that keep every
+     *                           encodable recipe (inscriber, crusher,
+     *                           stonecutter, smoking)
+     */
     private static boolean isUsableProcessingRecipe(Recipe<?> recipe, Level level, boolean applyFurnaceFilter) {
         ItemStack result = safeResultItem(recipe, level);
         if (result.isEmpty()) {
@@ -646,11 +657,14 @@ public final class PatternGeneratorService {
             return false;
         }
 
-        return !applyFurnaceFilter || isFurnaceLikeRecipeWanted(recipe, level, result, ingredients);
+        // The "useful tags" filter only makes sense for furnace-like pools.
+        // Smoking is inherently food, stonecutting is inherently stone, the
+        // inscriber and the crusher pools are small and curated by their own
+        // mods, so applying it there would empty those pools for no benefit.
+        return !applyFurnaceFilter || isFurnaceLikeRecipeWanted(result, ingredients);
     }
 
-    private static boolean isFurnaceLikeRecipeWanted(
-            Recipe<?> recipe, Level level, ItemStack result, NonNullList<Ingredient> ingredients) {
+    private static boolean isFurnaceLikeRecipeWanted(ItemStack result, NonNullList<Ingredient> ingredients) {
         boolean touchesUsefulTag = touchesUsefulTag(result);
         boolean involvesFood = isFood(result);
         boolean involvesEquipmentInput = false;

@@ -92,27 +92,16 @@ public final class PatternRouletteSelfTest {
         check(report.hasAnyPool(), "every recipe pool is empty - recipe lookup is broken");
         check(report.hasAnyEncodable(), "no recipe could be encoded into an AE2 pattern");
 
-        PatternGeneratorService.PoolReport crafting =
-                report.pools().get(PatternGeneratorService.Category.CRAFTING);
-        check(crafting != null && crafting.total() > 0, "crafting pool is empty");
-        check(crafting.encoded() > 0, "no crafting pattern could be encoded");
-
-        PatternGeneratorService.PoolReport furnace =
-                report.pools().get(PatternGeneratorService.Category.FURNACE);
-        check(furnace != null && furnace.total() > 0, "furnace pool is empty after filtering");
-        check(furnace.encoded() > 0, "no furnace processing pattern could be encoded");
-
-        PatternGeneratorService.PoolReport inscriber =
-                report.pools().get(PatternGeneratorService.Category.INSCRIBER);
-        check(inscriber != null && inscriber.total() > 0, "inscriber pool is empty - ae2:inscriber type not found");
-        check(inscriber.encoded() > 0, "no inscriber processing pattern could be encoded");
-
-        // The crusher pool depends on which optional mods are installed, so it is
-        // only required to be encodable when it is not empty.
-        PatternGeneratorService.PoolReport crusher =
-                report.pools().get(PatternGeneratorService.Category.CRUSHER);
-        if (crusher != null && crusher.total() > 0) {
-            check(crusher.encoded() > 0, "crusher pool is non-empty but nothing could be encoded");
+        // Every category must be usable: the universal pack claims to mix all
+        // seven of them, so a silently empty category (e.g. the smoking pool
+        // being eaten by the "no food" furnace filter) has to fail the build.
+        // Cooking-type categories only exist when the matching vanilla
+        // recipe types are loaded; they always are, but keep the message clear.
+        for (PatternGeneratorService.Category category : PatternGeneratorService.Category.values()) {
+            PatternGeneratorService.PoolReport pool = report.pools().get(category);
+            check(pool != null, "pool " + category + " was not built at all");
+            check(pool.total() > 0, "pool " + category + " is empty");
+            check(pool.encoded() > 0, "pool " + category + " is non-empty but nothing could be encoded");
         }
 
         // --- 2. Every pack type produces 20-50 decodable patterns -----------
