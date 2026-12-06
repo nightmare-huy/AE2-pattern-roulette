@@ -65,6 +65,7 @@ jobs:
 
       - name: Run GameTests on the NeoForge gameTestServer
         run: |
+          set +e
           gradle runGameTestServer --no-daemon --stacktrace > gametest.log 2>&1
           rc=$?
           echo "::error title=gametest-tail::$(tail -c 2500 gametest.log | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "").replace("\n", "%0A"), end="")')"
