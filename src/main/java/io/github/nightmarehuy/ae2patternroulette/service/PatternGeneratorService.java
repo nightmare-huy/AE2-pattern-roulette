@@ -71,13 +71,15 @@ public final class PatternGeneratorService {
 
     /**
      * Interpretation note for the furnace-like filter (smelting / blasting /
-     * smoking): the design goal is "minimise garbage recipes such as smelting
-     * a golden chestplate back into ingots". A literal "skip every recipe
-     * touching a useful tag (ores, ingots, ...)" would delete almost every
-     * worthwhile furnace recipe (ore -> ingot touches useful tags on BOTH
-     * sides), so by default we do the opposite: keep only recipes that touch
-     * at least one useful tag, and additionally drop equipment-smelting and
-     * food recipes. Flip this flag to {@code false} for the literal
+     * smoking). The brief literally asks to "skip recipes whose input or
+     * output is part of a useful tag (c:ores, c:ingots, ...)", but a literal
+     * reading deletes almost every worthwhile furnace recipe: ore -> ingot
+     * touches useful tags on BOTH sides, so does sand -> glass.
+     *
+     * <p>Therefore the default here keeps recipes that touch at least one
+     * useful tag and additionally drops food and equipment-smelting recipes
+     * (the "smelt your golden chestplate back into ingots" garbage the brief
+     * wants to avoid). Flip this flag to {@code false} for the literal
      * "skip anything touching a useful tag" behaviour.
      */
     private static final boolean FURNACE_KEEP_ONLY_USEFUL_TAG_RECIPES = true;
@@ -108,7 +110,8 @@ public final class PatternGeneratorService {
             ResourceLocation.fromNamespaceAndPath("create", "crushing"),
             ResourceLocation.fromNamespaceAndPath("modern_industrialization", "macerator"));
 
-    private enum Category {
+    /** Recipe pool categories; public so the self-test report can expose them. */
+    public enum Category {
         FURNACE,
         CRAFTING,
         INSCRIBER,
@@ -152,6 +155,65 @@ public final class PatternGeneratorService {
         };
 
         return drawFromPool(level, category, pools.getOrDefault(category, List.of()), count);
+    }
+
+    /**
+     * Self-check used by the optional CI smoke test ({@code PatternRouletteSmokeTest}).
+     * Reports the size of every recipe pool and how many of the first
+     * {@code sampleSize} recipes of each pool actually encode into a pattern
+     * that AE2 can decode again.
+     *
+     * <p>This is what turns the GitHub Actions build into a real runtime test:
+     * it proves on a live dedicated server that the AE2 API calls, the
+     * ingredient resolution and the defensive filters all work together,
+     * not merely that the mod compiles.
+     */
+    public static Report selfTest(Level level, int sampleSize) {
+        EnumMap<Category, List<RecipeHolder<?>>> pools = getPools(level);
+        EnumMap<Category, PoolReport> categories = new EnumMap<>(Category.class);
+
+        for (Map.Entry<Category, List<RecipeHolder<?>>> entry : pools.entrySet()) {
+            List<RecipeHolder<?>> pool = entry.getValue();
+            int sampled = Math.min(sampleSize, pool.size());
+            int encoded = 0;
+            for (int i = 0; i < sampled; i++) {
+                if (encodeHolder(level, entry.getKey(), pool.get(i)).isPresent()) {
+                    encoded = encoded + 1;
+                }
+            }
+            categories.put(entry.getKey(), new PoolReport(pool.size(), sampled, encoded));
+        }
+
+        return new Report(categories);
+    }
+
+    /** Per-pool self-test numbers: total recipes, how many were tried, how many encoded. */
+    public record PoolReport(int total, int sampled, int encoded) {
+    }
+
+    /** Result of {@link #selfTest(Level, int)}. */
+    public record Report(Map<Category, PoolReport> pools) {
+        public boolean hasAnyPool() {
+            return pools.values().stream().anyMatch(report -> report.total() > 0);
+        }
+
+        public boolean hasAnyEncodable() {
+            return pools.values().stream().anyMatch(report -> report.encoded() > 0);
+        }
+
+        public String summary() {
+            StringBuilder builder = new StringBuilder();
+            pools.forEach((category, report) -> builder
+                    .append(category)
+                    .append("[total=")
+                    .append(report.total())
+                    .append(", tried=")
+                    .append(report.sampled())
+                    .append(", encoded=")
+                    .append(report.encoded())
+                    .append("] "));
+            return builder.toString().trim();
+        }
     }
 
     // ------------------------------------------------------------------

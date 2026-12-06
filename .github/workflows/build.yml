@@ -37,6 +37,22 @@ jobs:
           fi
           exit "$status"
 
+      - name: Runtime self-test on a dedicated server
+        run: |
+          set +e
+          timeout 900 ./gradlew runSelfTest --stacktrace > selftest-output.log 2>&1
+          status=$?
+          tail -n 200 selftest-output.log
+          if [ "$status" -ne 0 ]; then
+            tail -n 400 selftest-output.log > build-failure.log
+          else
+            grep -q "self-test PASSED" selftest-output.log || {
+              echo "Self-test did not report PASSED" > build-failure.log
+              status=1
+            }
+          fi
+          exit "$status"
+
       - name: Report build failure
         if: failure()
         env:
@@ -52,3 +68,13 @@ jobs:
           name: ae2patternroulette-jar
           path: build/libs/*.jar
           if-no-files-found: error
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build-output.log
+            selftest-output.log
+          if-no-files-found: ignore

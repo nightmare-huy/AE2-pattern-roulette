@@ -48,6 +48,16 @@ neoForge {
             programArgument '--nogui'
         }
 
+        // Dedicated-server runtime self-test used by CI. Boots a real NeoForge
+        // server with AE2 loaded, lets the built-in self-test verify the recipe
+        // pools / pattern encoding, then shuts the server down again.
+        selfTest {
+            server()
+            programArgument '--nogui'
+            systemProperty 'ae2patternroulette.selfTest', 'true'
+            systemProperty 'neoforge.disableServerWatchdog', 'true'
+        }
+
         // applies to all the run configs above
         configureEach {
             // Recommended logging data for a userdev environment
@@ -88,6 +98,11 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    // GuideME is AE2's guide-book library and a required dependency of AE2 at
+    // runtime. It is only needed by the dev-server self-test, never at compile
+    // time, so it stays on localRuntime.
+    localRuntime "org.appliedenergistics:guideme:${guideme_version}"
 }
 
 tasks.withType(JavaCompile).configureEach {
