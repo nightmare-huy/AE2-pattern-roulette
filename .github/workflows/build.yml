@@ -29,16 +29,11 @@ jobs:
 
       - name: Compile and package
         run: |
+          set +e
           gradle build --no-daemon --stacktrace > build.log 2>&1
           rc=$?
           if [ $rc -ne 0 ]; then
-            # Put the end of the Gradle log into one annotation (readable through the GitHub API).
-            python3 - <<'PY'
-import pathlib
-text = pathlib.Path("build.log").read_text(errors="replace")[-3000:]
-text = text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
-print("::error title=gradle-build-tail::" + text)
-PY
+            python3 scripts/ci_report_error.py build.log
           fi
           tail -n 60 build.log
           exit $rc
