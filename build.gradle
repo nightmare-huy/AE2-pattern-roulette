@@ -22,6 +22,11 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            if (System.getenv('AE2PR_AUTOSHOT') == '1') {
+                // CI screenshot job: join the local dedicated server (see .github/workflows/build.yml)
+                programArgument '--quickPlayMultiplayer'
+                programArgument 'localhost:25565'
+            }
         }
         server {
             server()
@@ -44,6 +49,14 @@ neoForge {
 repositories {
     mavenCentral()
     // Applied Energistics 2 is published on modmaven.dev
+    // AllTheModium (dev runtime only, via CurseMaven)
+    maven {
+        name = 'CurseMaven'
+        url = 'https://www.cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
     maven {
         name = 'modmaven'
         url = 'https://modmaven.dev'
@@ -56,6 +69,9 @@ repositories {
 dependencies {
     // AE2 is required: the mod generates AE2 encoded patterns through PatternDetailsHelper.
     implementation "appeng:appliedenergistics2:${project.ae2_version_range}"
+
+    // Dev runtime is intentionally limited to AllTheModium (no full ATM10 pack).
+    runtimeOnly "curse.maven:allthemodium-364466:6129375"
 
     // AE2 requires GuideME at runtime (published on Maven Central)
     runtimeOnly "org.appliedenergistics:guideme:${project.guideme_version}"
