@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.annotation.Nullable;
 
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.stacks.AEItemKey;
@@ -278,7 +277,7 @@ public final class PatternGeneratorService {
         }
     }
 
-    @Nullable
+    
     private static ItemStack encodeCraftingPattern(Level level, RecipeHolder<?> holder) {
         Recipe<?> recipe = holder.value();
         if (!(recipe instanceof CraftingRecipe craftingRecipe)) {
@@ -358,7 +357,7 @@ public final class PatternGeneratorService {
         return PatternDetailsHelper.encodeCraftingPattern(typedHolder, grid, assembled, true, false);
     }
 
-    @Nullable
+    
     private static ItemStack encodeProcessingPattern(Level level, RecipeHolder<?> holder) {
         Recipe<?> recipe = holder.value();
 
@@ -638,7 +637,7 @@ public final class PatternGeneratorService {
                 Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
     }
 
-    @Nullable
+    
     private static RecipeType<?> recipeTypeById(ResourceLocation id) {
         return BuiltInRegistries.RECIPE_TYPE
                 .getHolder(ResourceKey.create(Registries.RECIPE_TYPE, id))
@@ -656,7 +655,7 @@ public final class PatternGeneratorService {
     }
 
     /** True for null / empty ingredients - the universal "broken or absent slot" test. */
-    private static boolean hasNoItems(@Nullable Ingredient ingredient) {
+    private static boolean hasNoItems( Ingredient ingredient) {
         if (ingredient == null) {
             return true;
         }
