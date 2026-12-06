@@ -1,0 +1,15 @@
+{
+  "itemGroup.ae2patternroulette": "AE2: Pattern Roulette",
+  "item.ae2patternroulette.furnace_pattern_pack": "Печной пак шаблонов",
+  "item.ae2patternroulette.molecular_pattern_pack": "Молекулярный пак шаблонов",
+  "item.ae2patternroulette.inscriber_pattern_pack": "Пак шаблонов Высекателя",
+  "item.ae2patternroulette.crusher_pattern_pack": "Пак шаблонов Дробителя",
+  "item.ae2patternroulette.universal_pattern_pack": "Универсальный пак шаблонов",
+  "tooltip.ae2patternroulette.drop": "Выбрасывает %s-%s случайных шаблонов",
+  "tooltip.ae2patternroulette.rightclick": "ПКМ: распаковать мгновенно (без GUI)",
+  "tooltip.ae2patternroulette.type.furnace": "Тип: шаблоны обработки (плавка)",
+  "tooltip.ae2patternroulette.type.molecular": "Тип: шаблоны крафта (рецепты верстака)",
+  "tooltip.ae2patternroulette.type.inscriber": "Тип: шаблоны обработки (Высекатель)",
+  "tooltip.ae2patternroulette.type.crusher": "Тип: шаблоны обработки (дробление / обогащение)",
+  "tooltip.ae2patternroulette.type.universal": "Тип: смешанные (крафт + обработка из всех паков)"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "pattern": [" B ", "BXB", " B "],
+  "key": {
+    "B": "ae2:blank_pattern",
+    "X": "mekanism:enrichment_chamber"
+  },
+  "result": {
+    "id": "ae2patternroulette:crusher_pattern_pack",
+    "count": 1
+  }
+}

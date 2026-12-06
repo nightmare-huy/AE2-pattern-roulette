@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" B ", "BXB", " B "],
+  "key": {
+    "B": "ae2:blank_pattern",
+    "X": "ae2:molecular_assembler"
+  },
+  "result": {
+    "id": "ae2patternroulette:molecular_pattern_pack",
+    "count": 1
+  }
+}

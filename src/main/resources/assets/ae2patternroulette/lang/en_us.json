@@ -1,0 +1,15 @@
+{
+  "itemGroup.ae2patternroulette": "AE2: Pattern Roulette",
+  "item.ae2patternroulette.furnace_pattern_pack": "Furnace Pattern Pack",
+  "item.ae2patternroulette.molecular_pattern_pack": "Molecular Pattern Pack",
+  "item.ae2patternroulette.inscriber_pattern_pack": "Inscriber Pattern Pack",
+  "item.ae2patternroulette.crusher_pattern_pack": "Crusher Pattern Pack",
+  "item.ae2patternroulette.universal_pattern_pack": "Universal Pattern Pack",
+  "tooltip.ae2patternroulette.drop": "Drops %s-%s random encoded patterns",
+  "tooltip.ae2patternroulette.rightclick": "Right-click: unpack instantly (no GUI)",
+  "tooltip.ae2patternroulette.type.furnace": "Type: processing patterns (smelting)",
+  "tooltip.ae2patternroulette.type.molecular": "Type: crafting patterns (crafting recipes)",
+  "tooltip.ae2patternroulette.type.inscriber": "Type: processing patterns (inscriber)",
+  "tooltip.ae2patternroulette.type.crusher": "Type: processing patterns (crushing / enrichment)",
+  "tooltip.ae2patternroulette.type.universal": "Type: mixed (crafting + processing from all packs)"
+}
