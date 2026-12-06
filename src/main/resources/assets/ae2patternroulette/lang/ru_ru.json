@@ -1,0 +1,19 @@
+{
+  "itemGroup.ae2patternroulette": "AE2: Рулетка шаблонов",
+
+  "item.ae2patternroulette.furnace_pattern_pack": "Печной пак шаблонов",
+  "item.ae2patternroulette.molecular_pattern_pack": "Молекулярный пак шаблонов",
+  "item.ae2patternroulette.inscriber_pattern_pack": "Пак шаблонов Высекателя",
+  "item.ae2patternroulette.crusher_pattern_pack": "Пак шаблонов Дробителя",
+  "item.ae2patternroulette.universal_pattern_pack": "Универсальный пак шаблонов",
+
+  "tooltip.ae2patternroulette.use_hint": "ПКМ — открыть пак",
+  "tooltip.ae2patternroulette.drop_count": "Выбрасывает 20–50 случайных закодированных шаблонов AE2",
+  "tooltip.ae2patternroulette.furnace_pattern_pack": "Рецепты печей (обрабатывающие шаблоны)",
+  "tooltip.ae2patternroulette.molecular_pattern_pack": "Рецепты верстака (шаблоны для Молекулярного сборщика)",
+  "tooltip.ae2patternroulette.inscriber_pattern_pack": "Рецепты Высекателя (обрабатывающие шаблоны)",
+  "tooltip.ae2patternroulette.crusher_pattern_pack": "Рецепты дробления и обогащения (обрабатывающие шаблоны)",
+  "tooltip.ae2patternroulette.universal_pattern_pack": "Смешанный пак: печи, верстак, Высекатель, дробление, плавильня, коптильня и камнерез",
+
+  "message.ae2patternroulette.no_patterns": "Подходящие рецепты не найдены — пак не потрачен"
+}

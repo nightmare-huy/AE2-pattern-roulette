@@ -1,0 +1,45 @@
+# AE2: Pattern Roulette mod metadata.
+# NOTE: version below must be kept in sync with mod_version in gradle.properties.
+
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "ae2patternroulette"
+version = "1.0.0"
+displayName = "AE2: Pattern Roulette"
+description = '''
+Loot-box style single-use Pattern Packs for Applied Energistics 2.
+Right-click a pack to instantly receive 20-50 random encoded AE2 patterns
+(furnace, crafting, inscriber, crusher or a balanced universal mix),
+generated from the recipes actually loaded in your world / modpack.
+'''
+authors = "nightmare-huy"
+
+# --- Hard dependencies -------------------------------------------------------
+
+[[dependencies.ae2patternroulette]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.169,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ae2patternroulette]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ae2patternroulette]]
+modId = "ae2"
+type = "required"
+versionRange = "[19.2.1,20.0)"
+ordering = "AFTER"
+side = "BOTH"
+
+# JEI is intentionally NOT listed here: the integration is soft/optional.
+# The JEI plugin (compat.jei.PatternRouletteJeiPlugin) is only ever loaded
+# by JEI itself; the mod works perfectly fine without JEI installed.

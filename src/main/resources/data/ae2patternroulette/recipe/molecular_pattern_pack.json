@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#M#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "ae2:blank_pattern"
+    },
+    "M": {
+      "item": "ae2:molecular_assembler"
+    }
+  },
+  "result": {
+    "id": "ae2patternroulette:molecular_pattern_pack",
+    "count": 1
+  }
+}

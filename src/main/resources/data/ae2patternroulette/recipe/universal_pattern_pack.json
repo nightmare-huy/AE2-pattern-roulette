@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#U#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "ae2:blank_pattern"
+    },
+    "U": {
+      "item": "ae2:pattern_provider"
+    }
+  },
+  "result": {
+    "id": "ae2patternroulette:universal_pattern_pack",
+    "count": 1
+  }
+}

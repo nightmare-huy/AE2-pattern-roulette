@@ -1,0 +1,19 @@
+{
+  "itemGroup.ae2patternroulette": "AE2: Pattern Roulette",
+
+  "item.ae2patternroulette.furnace_pattern_pack": "Furnace Pattern Pack",
+  "item.ae2patternroulette.molecular_pattern_pack": "Molecular Pattern Pack",
+  "item.ae2patternroulette.inscriber_pattern_pack": "Inscriber Pattern Pack",
+  "item.ae2patternroulette.crusher_pattern_pack": "Crusher Pattern Pack",
+  "item.ae2patternroulette.universal_pattern_pack": "Universal Pattern Pack",
+
+  "tooltip.ae2patternroulette.use_hint": "Right-click to open",
+  "tooltip.ae2patternroulette.drop_count": "Drops 20-50 random encoded AE2 patterns",
+  "tooltip.ae2patternroulette.furnace_pattern_pack": "Smelting recipes (processing patterns)",
+  "tooltip.ae2patternroulette.molecular_pattern_pack": "Crafting table recipes (crafting patterns for the Molecular Assembler)",
+  "tooltip.ae2patternroulette.inscriber_pattern_pack": "Inscriber recipes (processing patterns)",
+  "tooltip.ae2patternroulette.crusher_pattern_pack": "Crushing / enriching recipes (processing patterns)",
+  "tooltip.ae2patternroulette.universal_pattern_pack": "Mixed: furnace, crafting, inscriber, crusher, blasting, smoking and stonecutter recipes",
+
+  "message.ae2patternroulette.no_patterns": "No usable recipes found - the pack was not consumed"
+}

@@ -1,0 +1,23 @@
+# Gradle / build output
+.gradle/
+build/
+out/
+bin/
+
+# Minecraft run directories (ModDevGradle runs)
+run/
+runs/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Misc
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+.DS_Store
