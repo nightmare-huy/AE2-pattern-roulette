@@ -50,22 +50,13 @@ repositories {
             includeGroup 'appeng'
         }
     }
-    // JEI (dev runtime)
-    maven {
-        name = 'BlameJared'
-        url = 'https://maven.blamejared.com'
-        content {
-            includeGroup 'mezz.jei'
-        }
-    }
 }
 
 dependencies {
     // AE2 is required: the mod generates AE2 encoded patterns through PatternDetailsHelper.
     implementation "appeng:appliedenergistics2:${project.ae2_version_range}"
 
-    // JEI is optional: not needed to compile, only present in the dev runtime.
-    runtimeOnly "mezz.jei:jei-${project.minecraft_version}-neoforge:${project.jei_version}"
+    // JEI is not required: the mod is compiled and tested without it (the ATM10 pack already ships JEI).
 }
 
 tasks.withType(JavaCompile).configureEach {
