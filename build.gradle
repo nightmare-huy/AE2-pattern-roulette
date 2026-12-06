@@ -22,11 +22,6 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            if (System.getenv('AE2PR_AUTOSHOT') == '1') {
-                // CI screenshot job: join the local dedicated server (see .github/workflows/build.yml)
-                programArgument '--quickPlayMultiplayer'
-                programArgument 'localhost:25565'
-            }
         }
         server {
             server()

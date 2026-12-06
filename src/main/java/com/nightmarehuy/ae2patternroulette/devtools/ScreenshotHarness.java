@@ -4,7 +4,11 @@ import com.nightmarehuy.ae2patternroulette.AE2PatternRoulette;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.multiplayer.ServerAddress;
+import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.gui.screens.ConnectScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.InteractionHand;
 
@@ -21,6 +25,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 public final class ScreenshotHarness {
     private static int ticks;
     private static int step;
+    private static int waitTicks;
+    private static boolean connectRequested;
 
     private ScreenshotHarness() {}
 
@@ -32,9 +38,22 @@ public final class ScreenshotHarness {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null) {
+            waitTicks++;
+            if (!connectRequested && waitTicks > 80) {
+                connectRequested = true;
+                AE2PatternRoulette.LOGGER.info("AUTOSHOT: connecting to localhost:25565");
+                ServerAddress address = ServerAddress.parseString("localhost:25565");
+                ServerData data = new ServerData("AE2PR autoshot", "localhost:25565", ServerData.Type.OTHER);
+                ConnectScreen.startConnecting(new TitleScreen(), mc, address, data, false);
+            } else if (waitTicks % 100 == 0) {
+                AE2PatternRoulette.LOGGER.info("AUTOSHOT: waiting for world, tick {}", waitTicks);
+            }
             return;
         }
         ticks++;
+        if (ticks % 100 == 0) {
+            AE2PatternRoulette.LOGGER.info("AUTOSHOT: step {} tick {}", step, ticks);
+        }
         switch (step) {
             case 0 -> { // wait for the world and inventory sync, then show the held pack
                 if (ticks < 100) return;
