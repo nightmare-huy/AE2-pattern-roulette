@@ -65,6 +65,8 @@ jobs:
             echo '```'
           } > selftest-summary.md
           cat selftest-summary.md >> "$GITHUB_STEP_SUMMARY"
+          pools=$(grep -m1 "recipe pools:" selftest-output.log || echo "no pool data")
+          echo "::notice title=Recipe pools::${pools}"
 
       - name: Report build failure
         if: failure()
