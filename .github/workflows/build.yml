@@ -140,6 +140,12 @@ jobs:
           echo "client exit code: $?"
           grep -E "AUTOSHOT|Exception" client.log | head -n 30 || true
           ls -la run/screenshots 2>/dev/null || echo "no screenshots dir"
+          echo "::notice title=client-tail::$(tail -c 2500 client.log | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "").replace("\n", "%0A"), end="")')"
+
+      - name: Server log summary
+        if: always()
+        run: |
+          echo "::notice title=server-tail::$(tail -c 2000 server.log | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "").replace("\n", "%0A"), end="")')"
 
       - name: Stop the server
         if: always()

@@ -72,6 +72,8 @@ dependencies {
 
     // Dev runtime is intentionally limited to AllTheModium (no full ATM10 pack).
     runtimeOnly "curse.maven:allthemodium-364466:6129375"
+    // AllTheModium needs GeckoLib (CurseMaven, NeoForge 1.21.1 build 4.9.2)
+    runtimeOnly "curse.maven:geckolib-388172:8350073"
 
     // AE2 requires GuideME at runtime (published on Maven Central)
     runtimeOnly "org.appliedenergistics:guideme:${project.guideme_version}"
