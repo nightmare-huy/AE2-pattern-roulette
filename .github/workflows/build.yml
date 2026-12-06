@@ -40,6 +40,7 @@ jobs:
       - name: Runtime self-test on a dedicated server
         run: |
           set +e
+          echo "self-test start: $(date -u +%H:%M:%S)"
           timeout 900 ./gradlew runSelfTest --stacktrace > selftest-output.log 2>&1
           status=$?
           tail -n 200 selftest-output.log
@@ -52,6 +53,18 @@ jobs:
             }
           fi
           exit "$status"
+
+      - name: Self-test summary
+        if: always()
+        run: |
+          {
+            echo "### Self-test result: ${{ job.status }}"
+            echo ""
+            echo '```'
+            grep -E "\[SelfTest\]|self-test|runSelfTest|Pattern pools|Crusher pool" selftest-output.log | tail -n 60 || true
+            echo '```'
+          } > selftest-summary.md
+          cat selftest-summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Report build failure
         if: failure()
