@@ -4,6 +4,7 @@ on: [workflow_dispatch, push]
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   dump:
@@ -36,6 +37,16 @@ jobs:
         run: |
           grep "DUMP" dump-output.log > pattern-dump.txt || true
           wc -l pattern-dump.txt
+          head -n 120 pattern-dump.txt
+
+      - name: Publish dump as issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Pattern dump on ${{ github.sha }}" \
+            --body-file pattern-dump.txt || true
 
       - name: Upload dump
         if: always()
