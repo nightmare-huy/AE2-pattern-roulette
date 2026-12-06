@@ -44,7 +44,7 @@ public final class ScreenshotHarness {
                 AE2PatternRoulette.LOGGER.info("AUTOSHOT: connecting to localhost:25565");
                 ServerAddress address = ServerAddress.parseString("localhost:25565");
                 ServerData data = new ServerData("AE2PR autoshot", "localhost:25565", ServerData.Type.OTHER);
-                ConnectScreen.startConnecting(new TitleScreen(), mc, address, data, false);
+                ConnectScreen.startConnecting(new TitleScreen(), mc, address, data, false, null);
             } else if (waitTicks % 100 == 0) {
                 AE2PatternRoulette.LOGGER.info("AUTOSHOT: waiting for world, tick {}", waitTicks);
             }
