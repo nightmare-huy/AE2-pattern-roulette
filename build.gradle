@@ -42,6 +42,7 @@ neoForge {
 }
 
 repositories {
+    mavenCentral()
     // Applied Energistics 2 is published on modmaven.dev
     maven {
         name = 'modmaven'
@@ -55,6 +56,9 @@ repositories {
 dependencies {
     // AE2 is required: the mod generates AE2 encoded patterns through PatternDetailsHelper.
     implementation "appeng:appliedenergistics2:${project.ae2_version_range}"
+
+    // AE2 requires GuideME at runtime (published on Maven Central)
+    runtimeOnly "org.appliedenergistics:guideme:${project.guideme_version}"
 
     // JEI is not required: the mod is compiled and tested without it (the ATM10 pack already ships JEI).
 }

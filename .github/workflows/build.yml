@@ -33,9 +33,9 @@ jobs:
           gradle build --no-daemon --stacktrace > build.log 2>&1
           rc=$?
           if [ $rc -ne 0 ]; then
-            python3 scripts/ci_report_error.py build.log
+            python3 scripts/ci_report_error.py build.log gradle-build-error
+            tail -n 60 build.log
           fi
-          tail -n 60 build.log
           exit $rc
 
       - name: Upload jar
@@ -68,18 +68,15 @@ jobs:
           set +e
           gradle runGameTestServer --no-daemon --stacktrace > gametest.log 2>&1
           rc=$?
-          python3 scripts/ci_report_error.py gametest.log gametest-wrong
-          echo "::error title=gametest-resolve::$(grep -E 'Could not|> ' gametest.log | head -n 12 | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "").replace("\n", "%0A"), end="")')"
-          echo "::error title=gametest-tail::$(tail -c 2500 gametest.log | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "").replace("\n", "%0A"), end="")')"
-          tail -n 80 gametest.log
-          exit $rc
-
-      - name: Fail if any GameTest failed
-        if: always()
-        run: |
-          if grep -E "GameTest.*(FAILED|failed)|Test failed|Exception in thread" gametest.log; then
+          # Success only if the GameTest server reports all required tests passed and no mod-loading/test failure.
+          if [ $rc -ne 0 ] \
+             || grep -qE "Mod loading has failed|required tests failed|Exception in thread" gametest.log \
+             || ! grep -q "required tests passed" gametest.log; then
+            python3 scripts/ci_report_error.py gametest.log gametest-report
+            tail -n 80 gametest.log
             exit 1
           fi
+          grep -E "required tests passed|GameTest" gametest.log | tail -n 20
 
       - name: Upload GameTest log
         if: always()
