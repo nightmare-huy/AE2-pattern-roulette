@@ -58,6 +58,14 @@ neoForge {
             systemProperty 'neoforge.disableServerWatchdog', 'true'
         }
 
+        // CI-only: dumps real pattern contents (inputs/outputs/grids) so the
+        // documentation screenshots can be generated from actual game data.
+        dumpPatterns {
+            server()
+            programArgument '--nogui'
+            systemProperty 'ae2patternroulette.DumpPatterns', 'true'
+        }
+
         // applies to all the run configs above
         configureEach {
             // Recommended logging data for a userdev environment
