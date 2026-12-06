@@ -415,7 +415,7 @@ public final class PatternGeneratorService {
             pools.put(category, new ArrayList<>());
         }
 
-        List<RecipeHolder<?>> allRecipes = recipeManager.getRecipes();
+        Collection<RecipeHolder<?>> allRecipes = recipeManager.getRecipes();
 
         RecipeType<?> inscriberType = recipeTypeById(
                 ResourceLocation.fromNamespaceAndPath("ae2", "inscriber"));
