@@ -65,17 +65,18 @@ jobs:
 
       - name: Run GameTests on the NeoForge gameTestServer
         run: |
-          set -o pipefail
-          gradle runGameTestServer --no-daemon --stacktrace 2>&1 | tee gametest.log
+          gradle runGameTestServer --no-daemon --stacktrace > gametest.log 2>&1
+          rc=$?
+          python3 scripts/ci_report_error.py gametest.log gametest-report
+          tail -n 80 gametest.log
+          exit $rc
 
       - name: Fail if any GameTest failed
         if: always()
         run: |
           if grep -E "GameTest.*(FAILED|failed)|Test failed|Exception in thread" gametest.log; then
-            echo "::error::GameTest failures detected"
             exit 1
           fi
-          grep -E "GameTest|Pattern" gametest.log | tail -n 60 || true
 
       - name: Upload GameTest log
         if: always()
