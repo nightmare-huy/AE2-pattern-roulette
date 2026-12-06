@@ -31,14 +31,14 @@ encoded AE2 patterns next to you (no GUI, no animation, no delay).
 
 ```bash
 gradle build           # jar in build/libs/
-gradle runClient       # dev client (AE2 + JEI are in the dev runtime)
-gradle runGameTestServer
+gradle runClient       # dev client (AE2 + GuideME in the dev runtime)
+gradle runGameTestServer   # in-game tests on a dedicated server
 ```
 
 Gradle 8.8+ and JDK 21 are required. The wrapper is not committed yet; CI uses Gradle 8.10.2 directly.
 
 ## Notes
 
-- JEI is only in the dev runtime and is not a compile dependency. Tooltips are visible in JEI through `appendHoverText`.
+- JEI is not a dependency of this mod. Tooltips (`appendHoverText`) are shown in JEI automatically, since JEI displays item tooltips.
 - If a pool is smaller than the rolled amount N, the pack adds random repeats (`ALLOW_DUPLICATES_IF_POOL_SMALL`).
 - If a pool is completely empty (e.g. no crusher mods), that pack drops nothing and logs a warning.
