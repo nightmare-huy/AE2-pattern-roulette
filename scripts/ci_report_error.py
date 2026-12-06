@@ -15,7 +15,7 @@ lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
 picked = []
 for i, line in enumerate(lines):
     if any(re.search(p, line) for p in PATTERNS):
-        picked.extend(lines[i:i + 3])
+        picked.extend(lines[i:i + (9 if ".java:" in line else 3)])
         if len(picked) > 60:
             break
 if not picked:
