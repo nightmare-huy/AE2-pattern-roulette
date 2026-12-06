@@ -1,6 +1,7 @@
 package io.github.nightmarehuy.ae2patternroulette.service;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
