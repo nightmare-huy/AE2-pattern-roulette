@@ -67,6 +67,9 @@ jobs:
           cat selftest-summary.md >> "$GITHUB_STEP_SUMMARY"
           pools=$(grep -m1 "recipe pools:" selftest-output.log || echo "no pool data")
           echo "::notice title=Recipe pools::${pools}"
+          packs=$(grep -E "\[SelfTest\] (FURNACE|MOLECULAR|INSCRIBER|CRUSHER|UNIVERSAL) ok:" selftest-output.log \
+            | sed 's/.*\[SelfTest\] //' | paste -sd ';' - || echo "no pack data")
+          echo "::notice title=Pack results::${packs}"
 
       - name: Report build failure
         if: failure()

@@ -47,16 +47,44 @@ An optional, soft JEI plugin (`compat.jei`) adds short info pages for the packs.
 It is never referenced from the main mod class and is only loaded by JEI itself,
 so the mod runs fine without JEI (or with EMI/REI instead).
 
-## Building
+## Building and testing
 
-Requires JDK 21. The build runs in GitHub Actions (`.github/workflows/build.yml`):
+Requires JDK 21. Everything is built and tested in GitHub Actions
+(`.github/workflows/build.yml`):
 
 ```bash
-./gradlew build
+./gradlew build       # compile + jar
+./gradlew runSelfTest # boot a real dedicated server and verify the mod at runtime
 ```
 
 The resulting jar is in `build/libs/`. AE2 is a hard runtime dependency
 (see `neoforge.mods.toml`); JEI is optional.
+
+### Runtime self-test
+
+CI does not only compile the mod: the `Runtime self-test on a dedicated server`
+step boots a real NeoForge dedicated server with AE2 installed and runs
+`debug/PatternRouletteSelfTest` (enabled with `-Dae2patternroulette.selfTest=true`,
+disabled by default for players). It checks, on live data:
+
+- every recipe pool is non-empty and every sampled recipe encodes into a pattern
+  AE2 can decode again;
+- all five packs produce 20–50 patterns, each of the correct AE2 pattern type;
+- the universal pack really is a mix (crafting *and* processing patterns, with
+  processing patterns not drowned out by the crafting pool);
+- two openings differ, i.e. the randomness works.
+
+A failure throws on the server thread, which fails `./gradlew runSelfTest` and the
+workflow. The numbers are published in the job summary and as a job annotation.
+Example from a real run (vanilla + AE2 only — the crusher pool grows once Mekanism,
+EnderIO, Occultism, Create or MI are installed):
+
+```
+FURNACE[total=28, tried=28, encoded=28]      CRAFTING[total=1220, tried=120, encoded=120]
+INSCRIBER[total=15, tried=15, encoded=15]    CRUSHER[total=8, tried=8, encoded=8]
+BLASTING[total=23, tried=23, encoded=23]     SMOKING[total=9, tried=9, encoded=9]
+STONECUTTING[total=289, tried=120, encoded=120]
+```
 
 ## Project structure
 
@@ -69,8 +97,10 @@ src/main/java/io/github/nightmarehuy/ae2patternroulette/
 ├── PatternPackItem.java             # use() + appendHoverText()
 ├── service/
 │   └── PatternGeneratorService.java # pools, filters, balancing, AE2 encoding
-└── compat/jei/
-    └── PatternRouletteJeiPlugin.java# optional soft JEI integration
+├── compat/jei/
+│   └── PatternRouletteJeiPlugin.java# optional soft JEI integration
+└── debug/
+    └── PatternRouletteSelfTest.java # CI-only dedicated-server runtime test
 
 src/main/resources/
 ├── META-INF/neoforge.mods.toml
