@@ -3,6 +3,8 @@ package io.github.nightmarehuy.ae2patternroulette.debug;
 import java.util.List;
 
 import appeng.api.crafting.PatternDetailsHelper;
+import appeng.crafting.pattern.AECraftingPattern;
+import appeng.crafting.pattern.AEProcessingPattern;
 import com.mojang.logging.LogUtils;
 import io.github.nightmarehuy.ae2patternroulette.AE2PatternRoulette;
 import io.github.nightmarehuy.ae2patternroulette.PatternPackType;
@@ -114,16 +116,51 @@ public final class PatternRouletteSelfTest {
                     "pack " + type + " produced " + generated.size() + " patterns, expected 20..50");
 
             int decodable = 0;
+            int craftingPatterns = 0;
+            int processingPatterns = 0;
             for (ItemStack stack : generated) {
-                if (PatternDetailsHelper.decodePattern(stack, level) != null) {
+                var decoded = PatternDetailsHelper.decodePattern(stack, level);
+                if (decoded != null) {
                     decodable = decodable + 1;
+                }
+                if (decoded instanceof AECraftingPattern) {
+                    craftingPatterns = craftingPatterns + 1;
+                } else if (decoded instanceof AEProcessingPattern) {
+                    processingPatterns = processingPatterns + 1;
                 }
             }
             check(
                     decodable == generated.size(),
                     "pack " + type + " produced " + (generated.size() - decodable)
                             + " patterns that AE2 cannot decode");
-            LOGGER.info("[SelfTest] {} ok: {} patterns, all decodable", type, generated.size());
+
+            // The universal pack must be a real mix, not "mostly crafting
+            // patterns with a couple of others".
+            if (type == PatternPackType.UNIVERSAL) {
+                check(craftingPatterns > 0, "universal pack produced no crafting patterns");
+                check(processingPatterns > 0, "universal pack produced no processing patterns");
+                check(
+                        processingPatterns >= generated.size() / 4,
+                        "universal pack is dominated by crafting patterns: "
+                                + craftingPatterns + " crafting vs " + processingPatterns + " processing");
+            } else if (type == PatternPackType.MOLECULAR) {
+                check(
+                        craftingPatterns == generated.size(),
+                        "molecular pack produced non-crafting patterns: "
+                                + craftingPatterns + " of " + generated.size());
+            } else {
+                check(
+                        processingPatterns == generated.size(),
+                        "pack " + type + " produced non-processing patterns: "
+                                + processingPatterns + " of " + generated.size());
+            }
+
+            LOGGER.info(
+                    "[SelfTest] {} ok: {} patterns, all decodable ({} crafting / {} processing)",
+                    type,
+                    generated.size(),
+                    craftingPatterns,
+                    processingPatterns);
         }
 
         // --- 3. Randomness ----------------------------------------------------
