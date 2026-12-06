@@ -29,6 +29,7 @@ neoForge {
         }
         // Headless GameTest run used by CI (see .github/workflows/build.yml)
         gameTestServer {
+            type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
     }
