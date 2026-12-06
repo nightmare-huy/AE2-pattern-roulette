@@ -64,7 +64,7 @@ dependencies {
     implementation "appeng:appliedenergistics2:${project.ae2_version_range}"
 
     // JEI is optional: not needed to compile, only present in the dev runtime.
-    localRuntime "mezz.jei:jei-${project.minecraft_version}-neoforge:${project.jei_version}"
+    localRuntimeOnly "mezz.jei:jei-${project.minecraft_version}-neoforge:${project.jei_version}"
 }
 
 tasks.withType(JavaCompile).configureEach {
