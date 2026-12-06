@@ -22,7 +22,8 @@ import com.nightmarehuy.ae2patternroulette.PatternPackType;
 @GameTestHolder(AE2PatternRoulette.MODID)
 @PrefixGameTestTemplate(false)
 public final class PatternPackGameTests {
-    private static final String TEMPLATE = AE2PatternRoulette.MODID + ":empty";
+    // Structure template name is resolved inside the @GameTestHolder namespace.
+    private static final String TEMPLATE = "empty";
 
     private PatternPackGameTests() {}
 
