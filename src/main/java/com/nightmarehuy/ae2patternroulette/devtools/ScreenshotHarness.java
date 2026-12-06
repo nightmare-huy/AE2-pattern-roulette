@@ -1,6 +1,14 @@
 package com.nightmarehuy.ae2patternroulette.devtools;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.nightmarehuy.ae2patternroulette.AE2PatternRoulette;
+
+import appeng.api.crafting.IPatternDetails;
+import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.stacks.GenericStack;
+import net.minecraft.world.item.ItemStack;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -9,7 +17,6 @@ import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.InteractionHand;
 
 import net.neoforged.api.distmarker.Dist;
@@ -27,6 +34,32 @@ public final class ScreenshotHarness {
     private static int step;
     private static int waitTicks;
     private static boolean connectRequested;
+    private static List<ItemStack> patterns = new ArrayList<>();
+    private static PatternPreviewScreen preview;
+
+    private static List<ItemStack> collectPatterns(Minecraft mc, LocalPlayer player) {
+        List<ItemStack> found = new ArrayList<>();
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (!stack.isEmpty() && PatternDetailsHelper.isEncodedPattern(stack)) {
+                found.add(stack);
+            }
+        }
+        return found;
+    }
+
+    private static String describe(Minecraft mc, ItemStack stack) {
+        IPatternDetails details = PatternDetailsHelper.decodePattern(stack, mc.level);
+        if (details == null) {
+            return "undecodable " + stack.getHoverName().getString();
+        }
+        StringBuilder out = new StringBuilder();
+        out.append("inputs=").append(details.getInputs().length).append(" outputs=");
+        for (GenericStack output : details.getOutputs()) {
+            out.append(output.what().getDisplayName().getString()).append(" x").append(output.amount()).append("; ");
+        }
+        return out.toString();
+    }
 
     private ScreenshotHarness() {}
 
@@ -68,14 +101,32 @@ public final class ScreenshotHarness {
                 AE2PatternRoulette.LOGGER.info("AUTOSHOT: used pack");
                 next();
             }
-            case 2 -> { // let the drops arrive, then open the inventory to see the patterns
+            case 2 -> { // let the drops arrive, collect every encoded pattern from the inventory, log their contents
                 if (ticks < 60) return;
-                mc.setScreen(new InventoryScreen(player));
+                patterns = collectPatterns(mc, player);
+                AE2PatternRoulette.LOGGER.info("AUTOSHOT: collected {} patterns", patterns.size());
+                for (int i = 0; i < patterns.size(); i++) {
+                    AE2PatternRoulette.LOGGER.info("AUTOSHOT: PATTERN {} {}", i, describe(mc, patterns.get(i)));
+                }
+                preview = new PatternPreviewScreen(patterns);
+                mc.setScreen(preview);
                 next();
             }
-            case 3 -> {
-                if (ticks < 40) return;
-                grab(mc, "02-inventory-with-patterns.png");
+            case 3 -> { // overview grid without tooltip
+                if (ticks < 20) return;
+                preview.setHovered(-1);
+                grab(mc, "03-pattern-grid.png");
+                next();
+            }
+            case 4, 5, 6 -> { // tooltips with Shift held (CI holds Shift via xdotool)
+                if (ticks < 20) return;
+                int index = step - 4;
+                preview.setHovered(index);
+                grab(mc, "04-pattern-tooltip-" + (index + 1) + ".png");
+                next();
+            }
+            case 7 -> {
+                if (ticks < 5) return;
                 mc.setScreen(null);
                 AE2PatternRoulette.LOGGER.info("AUTOSHOT: done, closing client");
                 next();

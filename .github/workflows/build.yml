@@ -112,7 +112,7 @@ jobs:
       - name: Install virtual display and OpenGL/audio libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb libgl1 libgl1-mesa-dri libglu1-mesa libopenal1 \
+          sudo apt-get install -y xvfb xdotool libgl1 libgl1-mesa-dri libglu1-mesa libopenal1 \
             libxxf86vm1 libxrandr2 libxcursor1 libxi6 libxtst6
 
       - name: Server config (offline, flat world)
@@ -136,6 +136,18 @@ jobs:
       - name: Run the client and take screenshots
         run: |
           set +e
+          # Hold Shift for the whole client session so AE2 pattern tooltips show their inputs/outputs.
+          (
+            for i in $(seq 1 80); do
+              WID=$(xdotool search --name "Minecraft" 2>/dev/null | head -n 1)
+              [ -n "$WID" ] && break
+              sleep 3
+            done
+            xdotool windowfocus --sync "$WID" 2>/dev/null || true
+            xdotool keydown shift
+            echo "shift held on window $WID"
+            sleep 1200
+          ) > shift.log 2>&1 &
           timeout 600 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon --console=plain > client.log 2>&1
           echo "client exit code: $?"
           grep -E "AUTOSHOT|Exception" client.log | head -n 30 || true
@@ -157,6 +169,7 @@ jobs:
           mkdir -p docs/screenshots
           cp run/screenshots/*.png docs/screenshots/ 2>/dev/null || echo "no png produced"
           cp client.log server.log docs/screenshots/ 2>/dev/null || true
+          grep -E "AUTOSHOT: (PATTERN|collected)" client.log > docs/screenshots/patterns.txt || echo "no pattern log" > docs/screenshots/patterns.txt
           ls -la docs/screenshots
 
       - name: Commit screenshots back to the branch
