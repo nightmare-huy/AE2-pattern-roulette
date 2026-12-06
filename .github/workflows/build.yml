@@ -29,16 +29,18 @@ jobs:
 
       - name: Compile and package
         run: |
-          set +o pipefail
           gradle build --no-daemon --stacktrace > build.log 2>&1
           rc=$?
           if [ $rc -ne 0 ]; then
-            # Surface the relevant Gradle error as one check-run annotation (readable via the GitHub API).
-            msg=$(grep -n -E -A4 "What went wrong|error:|Could not|FAILURE|Exception" build.log | head -c 3500 | sed -e 's/%/%25/g' -e 's/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')
-            echo "::error title=gradle-build-failed::${msg}"
-            tail -c 1500 build.log
+            # Put the end of the Gradle log into one annotation (readable through the GitHub API).
+            python3 - <<'PY'
+import pathlib
+text = pathlib.Path("build.log").read_text(errors="replace")[-3000:]
+text = text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+print("::error title=gradle-build-tail::" + text)
+PY
           fi
-          cat build.log | tail -n 40
+          tail -n 60 build.log
           exit $rc
 
       - name: Upload jar
