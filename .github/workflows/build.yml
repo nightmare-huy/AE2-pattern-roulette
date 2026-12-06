@@ -76,7 +76,8 @@ jobs:
             tail -n 80 gametest.log
             exit 1
           fi
-          grep -E "required tests passed|GameTest" gametest.log | tail -n 20
+          grep -E "required tests passed|GAMETEST_RESULT|Pattern pools built" gametest.log | head -n 20 > summary.txt
+          python3 scripts/ci_report_error.py summary.txt gametest-summary
 
       - name: Upload GameTest log
         if: always()

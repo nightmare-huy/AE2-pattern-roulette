@@ -22,4 +22,5 @@ if not picked:
     picked = lines[-40:]
 text = "\n".join(picked)[:3000]
 text = text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
-print("::error title=" + (sys.argv[2] if len(sys.argv) > 2 else "gradle-build-error") + "::" + text)
+level = "notice" if sys.argv[2:3] == ["gametest-summary"] else "error"
+print("::" + level + " title=" + (sys.argv[2] if len(sys.argv) > 2 else "gradle-build-error") + "::" + text)

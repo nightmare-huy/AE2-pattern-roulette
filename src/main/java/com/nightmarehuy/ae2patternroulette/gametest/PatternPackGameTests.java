@@ -57,6 +57,7 @@ public final class PatternPackGameTests {
     private static void checkPack(GameTestHelper helper, PatternPackType type, boolean requireNonEmpty) {
         ServerLevel level = helper.getLevel();
         List<ItemStack> patterns = PatternGeneratorService.generate(level, type);
+        AE2PatternRoulette.LOGGER.info("GAMETEST_RESULT pack={} dropped={}", type, patterns.size());
 
         if (requireNonEmpty) {
             helper.assertTrue(!patterns.isEmpty(), "Pack " + type + " produced no patterns");
