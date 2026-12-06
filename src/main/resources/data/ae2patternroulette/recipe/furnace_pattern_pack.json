@@ -1,10 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "pattern": [" B ", "BXB", " B "],
+  "pattern": [
+    " B ",
+    "BXB",
+    " B "
+  ],
   "key": {
-    "B": "ae2:blank_pattern",
-    "X": "minecraft:furnace"
+    "B": {
+      "item": "ae2:blank_pattern"
+    },
+    "X": {
+      "item": "minecraft:furnace"
+    }
   },
   "result": {
     "id": "ae2patternroulette:furnace_pattern_pack",

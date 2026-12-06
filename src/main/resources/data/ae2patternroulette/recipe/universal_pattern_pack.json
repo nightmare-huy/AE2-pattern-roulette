@@ -1,10 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "pattern": [" B ", "BXB", " B "],
+  "pattern": [
+    " B ",
+    "BXB",
+    " B "
+  ],
   "key": {
-    "B": "ae2:blank_pattern",
-    "X": "ae2:pattern_provider"
+    "B": {
+      "item": "ae2:blank_pattern"
+    },
+    "X": {
+      "item": "ae2:pattern_provider"
+    }
   },
   "result": {
     "id": "ae2patternroulette:universal_pattern_pack",

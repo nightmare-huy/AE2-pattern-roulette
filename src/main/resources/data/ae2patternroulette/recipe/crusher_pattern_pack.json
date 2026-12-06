@@ -7,10 +7,18 @@
       "modid": "mekanism"
     }
   ],
-  "pattern": [" B ", "BXB", " B "],
+  "pattern": [
+    " B ",
+    "BXB",
+    " B "
+  ],
   "key": {
-    "B": "ae2:blank_pattern",
-    "X": "mekanism:enrichment_chamber"
+    "B": {
+      "item": "ae2:blank_pattern"
+    },
+    "X": {
+      "item": "mekanism:enrichment_chamber"
+    }
   },
   "result": {
     "id": "ae2patternroulette:crusher_pattern_pack",
