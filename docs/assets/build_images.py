@@ -173,21 +173,22 @@ def img_molecular():
 
 
 def img_molecular_cell():
-    w, h = 900, 480
+    w, h = 900, 500
     c = new(w, h)
-    panel(c, 820, 380, 40, 28)
+    panel(c, 820, 404, 40, 28)
     slot(c, 68, 60, "molecular_pattern_pack")
     label(c, 160, 92, "Молекулярный пак", 18, "white", True)
     label(c, 160, 118, "molecular_pattern_pack", 13, GREY)
     label(c, 160, 142, "ae2:crafting_pattern", 14, GREEN)
-    label(c, 160, 166, "другой шаблон из того же пака", 14, MUTED)
+    label(c, 160, 166, "шаблон из того же пака", 14, MUTED)
 
-    grid3(c, 280, 150,
+    grid3(c, 300, 176,
           ["chest", "cell_component_4k", None,
            "energy_cell", "item_cell_housing", None,
            None, None, None],
           out="portable_item_cell_4k")
-    label(c, 280, 420, "chest + cell_component_4k + energy_cell + item_cell_housing → portable_item_cell_4k", 14, MUTED)
+    label(c, 300, 440, "chest + cell_component_4k + energy_cell + item_cell_housing", 14, MUTED)
+    label(c, 300, 456, "→ ae2:portable_item_cell_4k", 14, MUTED)
     label(c, 40, h - 22, "Все входы/выходы скопированы из дампа: pattern=MOLECULAR index=9", 14, "#61616a")
     save(c, "04-molecular-cell.png")
 
