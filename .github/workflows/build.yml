@@ -67,7 +67,7 @@ jobs:
         run: |
           gradle runGameTestServer --no-daemon --stacktrace > gametest.log 2>&1
           rc=$?
-          python3 scripts/ci_report_error.py gametest.log gametest-report
+          echo "::error title=gametest-tail::$(tail -c 2500 gametest.log | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "").replace("\n", "%0A"), end="")')"
           tail -n 80 gametest.log
           exit $rc
 
