@@ -1,0 +1,92 @@
+DUMP-BEGIN type=FURNACE count=20
+DUMP pattern=FURNACE index=0 kind=processing item=ae2:processing_pattern inputs=minecraft:nether_gold_orex1[1] outputs=minecraft:gold_ingotx1 grid=
+DUMP pattern=FURNACE index=1 kind=processing item=ae2:processing_pattern inputs=ae2:certus_quartz_dustx1[1] outputs=ae2:siliconx1 grid=
+DUMP pattern=FURNACE index=2 kind=processing item=ae2:processing_pattern inputs=minecraft:coal_orex1[1] outputs=minecraft:coalx1 grid=
+DUMP pattern=FURNACE index=3 kind=processing item=ae2:processing_pattern inputs=minecraft:raw_copperx1[1] outputs=minecraft:copper_ingotx1 grid=
+DUMP pattern=FURNACE index=4 kind=processing item=ae2:processing_pattern inputs=minecraft:sandx1[1] outputs=minecraft:glassx1 grid=
+DUMP pattern=FURNACE index=5 kind=processing item=ae2:processing_pattern inputs=minecraft:emerald_orex1[1] outputs=minecraft:emeraldx1 grid=
+DUMP pattern=FURNACE index=6 kind=processing item=ae2:processing_pattern inputs=minecraft:deepslate_gold_orex1[1] outputs=minecraft:gold_ingotx1 grid=
+DUMP pattern=FURNACE index=7 kind=processing item=ae2:processing_pattern inputs=minecraft:raw_goldx1[1] outputs=minecraft:gold_ingotx1 grid=
+DUMP pattern=FURNACE index=8 kind=processing item=ae2:processing_pattern inputs=minecraft:lapis_orex1[1] outputs=minecraft:lapis_lazulix1 grid=
+DUMP pattern=FURNACE index=9 kind=processing item=ae2:processing_pattern inputs=ae2:sky_dustx1[1] outputs=ae2:sky_stone_blockx1 grid=
+DUMP pattern=FURNACE index=10 kind=processing item=ae2:processing_pattern inputs=minecraft:ancient_debrisx1[1] outputs=minecraft:netherite_scrapx1 grid=
+DUMP pattern=FURNACE index=11 kind=processing item=ae2:processing_pattern inputs=minecraft:cobblestonex1[1] outputs=minecraft:stonex1 grid=
+DUMP pattern=FURNACE index=12 kind=processing item=ae2:processing_pattern inputs=minecraft:diamond_orex1[1] outputs=minecraft:diamondx1 grid=
+DUMP pattern=FURNACE index=13 kind=processing item=ae2:processing_pattern inputs=minecraft:deepslate_lapis_orex1[1] outputs=minecraft:lapis_lazulix1 grid=
+DUMP pattern=FURNACE index=14 kind=processing item=ae2:processing_pattern inputs=minecraft:redstone_orex1[1] outputs=minecraft:redstonex1 grid=
+DUMP pattern=FURNACE index=15 kind=processing item=ae2:processing_pattern inputs=minecraft:deepslate_coal_orex1[1] outputs=minecraft:coalx1 grid=
+DUMP pattern=FURNACE index=16 kind=processing item=ae2:processing_pattern inputs=minecraft:raw_ironx1[1] outputs=minecraft:iron_ingotx1 grid=
+DUMP pattern=FURNACE index=17 kind=processing item=ae2:processing_pattern inputs=minecraft:gold_orex1[1] outputs=minecraft:gold_ingotx1 grid=
+DUMP pattern=FURNACE index=18 kind=processing item=ae2:processing_pattern inputs=minecraft:deepslate_iron_orex1[1] outputs=minecraft:iron_ingotx1 grid=
+DUMP pattern=FURNACE index=19 kind=processing item=ae2:processing_pattern inputs=minecraft:stonex1[1] outputs=minecraft:smooth_stonex1 grid=
+DUMP-END-TYPE type=FURNACE
+DUMP-BEGIN type=MOLECULAR count=20
+DUMP pattern=MOLECULAR index=0 kind=crafting item=ae2:crafting_pattern inputs=minecraft:stickx1[2], minecraft:cherry_planksx1[2] outputs=minecraft:cherry_fence_gatex1 grid=stick|cherry_planks|
+DUMP pattern=MOLECULAR index=1 kind=crafting item=ae2:crafting_pattern inputs=ae2:matter_ballx1[2], minecraft:brown_dyex1[2] outputs=ae2:brown_paint_ballx8 grid=ae2:matter_ball|brown_dye|
+DUMP pattern=MOLECULAR index=2 kind=crafting item=ae2:crafting_pattern inputs=minecraft:milk_bucketx1[2], minecraft:sugarx1[2], minecraft:eggx1[2], minecraft:wheatx1[2] outputs=minecraft:cakex1 grid=milk_bucket|sugar|egg|wheat|
+DUMP pattern=MOLECULAR index=3 kind=crafting item=ae2:crafting_pattern inputs=minecraft:breeze_rodx1[2] outputs=minecraft:wind_chargex4 grid=breeze_rod|
+DUMP pattern=MOLECULAR index=4 kind=crafting item=ae2:crafting_pattern inputs=minecraft:green_woolx1[2], minecraft:oak_planksx1[12] outputs=minecraft:green_bedx1 grid=green_wool|oak_planks|
+DUMP pattern=MOLECULAR index=5 kind=crafting item=ae2:crafting_pattern inputs=minecraft:orange_woolx1[2] outputs=minecraft:orange_carpetx3 grid=orange_wool|
+DUMP pattern=MOLECULAR index=6 kind=crafting item=ae2:crafting_pattern inputs=minecraft:glassx1[2], minecraft:blue_dyex1[2] outputs=minecraft:blue_stained_glassx8 grid=glass|blue_dye|
+DUMP pattern=MOLECULAR index=7 kind=crafting item=ae2:crafting_pattern inputs=minecraft:crying_obsidianx1[2], minecraft:glowstonex1[2] outputs=minecraft:respawn_anchorx1 grid=crying_obsidian|glowstone|
+DUMP pattern=MOLECULAR index=8 kind=crafting item=ae2:crafting_pattern inputs=ae2:fluix_dustx1[2], ae2:certus_quartz_crystalx1[3], ae2:ender_dustx1[2], minecraft:iron_ingotx1[2] outputs=ae2:wireless_boosterx2 grid=ae2:fluix_dust|ae2:certus_quartz_crystal|ae2:ender_dust|iron_ingot|
+DUMP pattern=MOLECULAR index=9 kind=crafting item=ae2:crafting_pattern inputs=minecraft:magenta_dyex1[2], minecraft:black_carpetx1[16] outputs=minecraft:magenta_carpetx1 grid=magenta_dye|black_carpet|
+DUMP pattern=MOLECULAR index=10 kind=crafting item=ae2:crafting_pattern inputs=minecraft:melon_slicex1[2] outputs=minecraft:melon_seedsx1 grid=melon_slice|
+DUMP pattern=MOLECULAR index=11 kind=crafting item=ae2:crafting_pattern inputs=minecraft:iron_ingotx1[2] outputs=minecraft:iron_doorx3 grid=iron_ingot|
+DUMP pattern=MOLECULAR index=12 kind=crafting item=ae2:crafting_pattern inputs=minecraft:terracottax1[2], minecraft:pink_dyex1[2] outputs=minecraft:pink_terracottax8 grid=terracotta|pink_dye|
+DUMP pattern=MOLECULAR index=13 kind=crafting item=ae2:crafting_pattern inputs=minecraft:iron_blockx1[2] outputs=minecraft:iron_ingotx9 grid=iron_block|
+DUMP pattern=MOLECULAR index=14 kind=crafting item=ae2:crafting_pattern inputs=minecraft:pink_dyex1[2], minecraft:black_woolx1[16] outputs=minecraft:pink_woolx1 grid=pink_dye|black_wool|
+DUMP pattern=MOLECULAR index=15 kind=crafting item=ae2:crafting_pattern inputs=minecraft:stickx1[2], minecraft:oak_planksx1[2] outputs=minecraft:oak_fence_gatex1 grid=stick|oak_planks|
+DUMP pattern=MOLECULAR index=16 kind=crafting item=ae2:crafting_pattern inputs=minecraft:blaze_powderx1[2], minecraft:slime_ballx1[2] outputs=minecraft:magma_creamx1 grid=blaze_powder|slime_ball|
+DUMP pattern=MOLECULAR index=17 kind=crafting item=ae2:crafting_pattern inputs=minecraft:smooth_stonex1[2] outputs=minecraft:smooth_stone_slabx6 grid=smooth_stone|
+DUMP pattern=MOLECULAR index=18 kind=crafting item=ae2:crafting_pattern inputs=ae2:fluix_smart_cablex1[2] outputs=ae2:fluix_smart_dense_cablex1 grid=ae2:fluix_smart_cable|
+DUMP pattern=MOLECULAR index=19 kind=crafting item=ae2:crafting_pattern inputs=ae2:smooth_sky_stone_blockx1[2] outputs=ae2:smooth_sky_stone_chestx1 grid=ae2:smooth_sky_stone_block|
+DUMP-END-TYPE type=MOLECULAR
+DUMP-BEGIN type=INSCRIBER count=20
+DUMP pattern=INSCRIBER index=0 kind=processing item=ae2:processing_pattern inputs=ae2:logic_processor_pressx1[1], minecraft:gold_ingotx1[1] outputs=ae2:printed_logic_processorx1 grid=
+DUMP pattern=INSCRIBER index=1 kind=processing item=ae2:processing_pattern inputs=ae2:certus_quartz_crystalx1[1] outputs=ae2:certus_quartz_dustx1 grid=
+DUMP pattern=INSCRIBER index=2 kind=processing item=ae2:processing_pattern inputs=ae2:logic_processor_pressx1[1], minecraft:iron_blockx1[1] outputs=ae2:logic_processor_pressx1 grid=
+DUMP pattern=INSCRIBER index=3 kind=processing item=ae2:processing_pattern inputs=ae2:printed_logic_processorx1[1], minecraft:redstonex1[1], ae2:printed_siliconx1[1] outputs=ae2:logic_processorx1 grid=
+DUMP pattern=INSCRIBER index=4 kind=processing item=ae2:processing_pattern inputs=minecraft:ender_pearlx1[1] outputs=ae2:ender_dustx1 grid=
+DUMP pattern=INSCRIBER index=5 kind=processing item=ae2:processing_pattern inputs=ae2:silicon_pressx1[1], minecraft:iron_blockx1[1] outputs=ae2:silicon_pressx1 grid=
+DUMP pattern=INSCRIBER index=6 kind=processing item=ae2:processing_pattern inputs=ae2:engineering_processor_pressx1[1], minecraft:diamondx1[1] outputs=ae2:printed_engineering_processorx1 grid=
+DUMP pattern=INSCRIBER index=7 kind=processing item=ae2:processing_pattern inputs=ae2:printed_engineering_processorx1[1], minecraft:redstonex1[1], ae2:printed_siliconx1[1] outputs=ae2:engineering_processorx1 grid=
+DUMP pattern=INSCRIBER index=8 kind=processing item=ae2:processing_pattern inputs=ae2:fluix_crystalx1[1] outputs=ae2:fluix_dustx1 grid=
+DUMP pattern=INSCRIBER index=9 kind=processing item=ae2:processing_pattern inputs=ae2:engineering_processor_pressx1[1], minecraft:iron_blockx1[1] outputs=ae2:engineering_processor_pressx1 grid=
+DUMP pattern=INSCRIBER index=10 kind=processing item=ae2:processing_pattern inputs=ae2:calculation_processor_pressx1[1], ae2:certus_quartz_crystalx1[1] outputs=ae2:printed_calculation_processorx1 grid=
+DUMP pattern=INSCRIBER index=11 kind=processing item=ae2:processing_pattern inputs=ae2:sky_stone_blockx1[1] outputs=ae2:sky_dustx1 grid=
+DUMP pattern=INSCRIBER index=12 kind=processing item=ae2:processing_pattern inputs=ae2:printed_calculation_processorx1[1], minecraft:redstonex1[1], ae2:printed_siliconx1[1] outputs=ae2:calculation_processorx1 grid=
+DUMP pattern=INSCRIBER index=13 kind=processing item=ae2:processing_pattern inputs=ae2:calculation_processor_pressx1[1], minecraft:iron_blockx1[1] outputs=ae2:calculation_processor_pressx1 grid=
+DUMP pattern=INSCRIBER index=14 kind=processing item=ae2:processing_pattern inputs=ae2:silicon_pressx1[1], ae2:siliconx1[1] outputs=ae2:printed_siliconx1 grid=
+DUMP pattern=INSCRIBER index=15 kind=processing item=ae2:processing_pattern inputs=ae2:certus_quartz_crystalx1[1] outputs=ae2:certus_quartz_dustx1 grid=
+DUMP pattern=INSCRIBER index=16 kind=processing item=ae2:processing_pattern inputs=ae2:calculation_processor_pressx1[1], ae2:certus_quartz_crystalx1[1] outputs=ae2:printed_calculation_processorx1 grid=
+DUMP pattern=INSCRIBER index=17 kind=processing item=ae2:processing_pattern inputs=ae2:sky_stone_blockx1[1] outputs=ae2:sky_dustx1 grid=
+DUMP pattern=INSCRIBER index=18 kind=processing item=ae2:processing_pattern inputs=ae2:printed_logic_processorx1[1], minecraft:redstonex1[1], ae2:printed_siliconx1[1] outputs=ae2:logic_processorx1 grid=
+DUMP pattern=INSCRIBER index=19 kind=processing item=ae2:processing_pattern inputs=ae2:engineering_processor_pressx1[1], minecraft:iron_blockx1[1] outputs=ae2:engineering_processor_pressx1 grid=
+DUMP-END-TYPE type=INSCRIBER
+DUMP-BEGIN type=CRUSHER count=0
+DUMP-END-TYPE type=CRUSHER
+DUMP-BEGIN type=UNIVERSAL count=20
+DUMP pattern=UNIVERSAL index=0 kind=processing item=ae2:processing_pattern inputs=minecraft:deepslate_emerald_orex1[1] outputs=minecraft:emeraldx1 grid=
+DUMP pattern=UNIVERSAL index=1 kind=processing item=ae2:processing_pattern inputs=minecraft:exposed_copperx1[1] outputs=minecraft:exposed_chiseled_copperx4 grid=
+DUMP pattern=UNIVERSAL index=2 kind=processing item=ae2:processing_pattern inputs=minecraft:deepslate_lapis_orex1[1] outputs=minecraft:lapis_lazulix1 grid=
+DUMP pattern=UNIVERSAL index=3 kind=crafting item=ae2:crafting_pattern inputs=ae2:wireless_receiverx1[2], ae2:terminalx1[2], ae2:dense_energy_cellx1[2] outputs=ae2:wireless_terminalx1 grid=ae2:wireless_receiver|ae2:terminal|ae2:dense_energy_cell|
+DUMP pattern=UNIVERSAL index=4 kind=crafting item=ae2:crafting_pattern inputs=ae2:fluix_smart_dense_cablex1[2], minecraft:red_dyex1[2] outputs=ae2:red_smart_dense_cablex8 grid=ae2:fluix_smart_dense_cable|red_dye|
+DUMP pattern=UNIVERSAL index=5 kind=processing item=ae2:processing_pattern inputs=ae2:engineering_processor_pressx1[1], minecraft:iron_blockx1[1] outputs=ae2:engineering_processor_pressx1 grid=
+DUMP pattern=UNIVERSAL index=6 kind=processing item=ae2:processing_pattern inputs=minecraft:blackstonex1[1] outputs=minecraft:blackstone_wallx1 grid=
+DUMP pattern=UNIVERSAL index=7 kind=processing item=ae2:processing_pattern inputs=minecraft:oxidized_cut_copperx1[1] outputs=minecraft:oxidized_chiseled_copperx1 grid=
+DUMP pattern=UNIVERSAL index=8 kind=processing item=ae2:processing_pattern inputs=ae2:fluix_crystalx1[1] outputs=ae2:fluix_dustx1 grid=
+DUMP pattern=UNIVERSAL index=9 kind=processing item=ae2:processing_pattern inputs=minecraft:tuff_bricksx1[1] outputs=minecraft:tuff_brick_slabx2 grid=
+DUMP pattern=UNIVERSAL index=10 kind=processing item=ae2:processing_pattern inputs=minecraft:deepslate_iron_orex1[1] outputs=minecraft:iron_ingotx1 grid=
+DUMP pattern=UNIVERSAL index=11 kind=processing item=ae2:processing_pattern inputs=minecraft:rabbitx1[1] outputs=minecraft:cooked_rabbitx1 grid=
+DUMP pattern=UNIVERSAL index=12 kind=processing item=ae2:processing_pattern inputs=minecraft:sandstonex1[1] outputs=minecraft:sandstone_wallx1 grid=
+DUMP pattern=UNIVERSAL index=13 kind=processing item=ae2:processing_pattern inputs=minecraft:ancient_debrisx1[1] outputs=minecraft:netherite_scrapx1 grid=
+DUMP pattern=UNIVERSAL index=14 kind=processing item=ae2:processing_pattern inputs=minecraft:smooth_quartzx1[1] outputs=minecraft:smooth_quartz_stairsx1 grid=
+DUMP pattern=UNIVERSAL index=15 kind=processing item=ae2:processing_pattern inputs=minecraft:lapis_orex1[1] outputs=minecraft:lapis_lazulix1 grid=
+DUMP pattern=UNIVERSAL index=16 kind=processing item=ae2:processing_pattern inputs=minecraft:coal_orex1[1] outputs=minecraft:coalx1 grid=
+DUMP pattern=UNIVERSAL index=17 kind=processing item=ae2:processing_pattern inputs=minecraft:beefx1[1] outputs=minecraft:cooked_beefx1 grid=
+DUMP pattern=UNIVERSAL index=18 kind=processing item=ae2:processing_pattern inputs=minecraft:porkchopx1[1] outputs=minecraft:cooked_porkchopx1 grid=
+DUMP pattern=UNIVERSAL index=19 kind=processing item=ae2:processing_pattern inputs=ae2:certus_quartz_dustx1[1] outputs=ae2:siliconx1 grid=
+DUMP-END-TYPE type=UNIVERSAL
+DUMP-END
+
