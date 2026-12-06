@@ -97,11 +97,25 @@ public final class PatternRouletteSelfTest {
         // Every category must be usable: the universal pack claims to mix all
         // seven of them, so a silently empty category (e.g. the smoking pool
         // being eaten by the "no food" furnace filter) has to fail the build.
-        // Cooking-type categories only exist when the matching vanilla
-        // recipe types are loaded; they always are, but keep the message clear.
+        //
+        // CRUSHER is the one exception: it depends on optional mods (Mekanism,
+        // EnderIO, Occultism, Create, Modern Industrialization). With none of
+        // them installed the pool is legitimately empty - and it must stay
+        // empty rather than being filled with AE2 inscriber "grind into dust"
+        // recipes, which would be plain wrong under a crusher label.
         for (PatternGeneratorService.Category category : PatternGeneratorService.Category.values()) {
             PatternGeneratorService.PoolReport pool = report.pools().get(category);
             check(pool != null, "pool " + category + " was not built at all");
+
+            if (category == PatternGeneratorService.Category.CRUSHER) {
+                if (pool.total() == 0) {
+                    LOGGER.info("[SelfTest] CRUSHER pool is empty: no crushing mod is installed (expected)");
+                } else {
+                    check(pool.encoded() > 0, "crusher pool is non-empty but nothing could be encoded");
+                }
+                continue;
+            }
+
             check(pool.total() > 0, "pool " + category + " is empty");
             check(pool.encoded() > 0, "pool " + category + " is non-empty but nothing could be encoded");
         }
@@ -109,6 +123,14 @@ public final class PatternRouletteSelfTest {
         // --- 2. Every pack type produces 20-50 decodable patterns -----------
         for (PatternPackType type : PatternPackType.values()) {
             List<ItemStack> generated = PatternGeneratorService.generatePatterns(level, type, 20);
+
+            if (type == PatternPackType.CRUSHER && generated.isEmpty()) {
+                // No crushing mod installed: the pack legitimately has nothing
+                // to give (and in game it tells the player so instead of being
+                // consumed). Never fill it with inscriber recipes instead.
+                LOGGER.info("[SelfTest] CRUSHER pack yields nothing without a crushing mod (expected)");
+                continue;
+            }
 
             check(!generated.isEmpty(), "pack " + type + " produced no patterns at all");
             check(

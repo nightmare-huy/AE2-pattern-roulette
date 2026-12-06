@@ -4,9 +4,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 
 import appeng.api.crafting.PatternDetailsHelper;
@@ -543,12 +545,30 @@ public final class PatternGeneratorService {
         // recipe types are simply absent. If nothing usable came from the
         // known crushing types, fall back to any non-crafting recipe whose
         // result is a dust (c:dusts).
+        //
+        // Crucially, the inscriber's own "grind a crystal into dust" recipes
+        // (certus quartz / fluix crystal / ender pearl -> dust) must NOT end up
+        // here: they are inscriber recipes, they are already served by the
+        // inscriber pack, and seeing them in a "crusher" pack is simply wrong.
         if (pools.get(Category.CRUSHER).isEmpty()) {
             int before = pools.get(Category.CRUSHER).size();
+
+            // Exclude the recipe types that other packs already own, so the
+            // fallback cannot steal their recipes.
+            Set<RecipeType<?>> claimedTypes = new HashSet<>();
+            claimedTypes.add(RecipeType.SMELTING);
+            claimedTypes.add(RecipeType.BLASTING);
+            claimedTypes.add(RecipeType.SMOKING);
+            claimedTypes.add(RecipeType.STONECUTTING);
+            if (inscriberType != null) {
+                claimedTypes.add(inscriberType);
+            }
+            claimedTypes.addAll(crusherTypes);
+
             for (RecipeHolder<?> holder : allRecipes) {
                 try {
                     Recipe<?> recipe = holder.value();
-                    if (recipe.getType() == RecipeType.CRAFTING) {
+                    if (recipe.getType() == RecipeType.CRAFTING || claimedTypes.contains(recipe.getType())) {
                         continue;
                     }
                     ItemStack result = safeResultItem(recipe, level);
@@ -568,6 +588,14 @@ public final class PatternGeneratorService {
             LOGGER.info(
                     "Crusher pool was empty from known recipe types; dust fallback added {} recipes",
                     pools.get(Category.CRUSHER).size() - before);
+
+            // Last resort: still nothing (a pack without any crushing mod).
+            // Rather than handing out inscriber recipes under a crusher label,
+            // keep the pool empty and let the pack fall back to duplicates /
+            // the "no patterns" message.
+            if (pools.get(Category.CRUSHER).isEmpty()) {
+                LOGGER.info("Crusher pool is still empty: no crushing mod recipes are loaded");
+            }
         }
 
         StringBuilder sizes = new StringBuilder();
